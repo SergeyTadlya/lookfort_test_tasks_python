@@ -2,6 +2,15 @@ import os
 from urllib.parse import urlparse
 
 
+def get_env_str(key: str) -> str:
+    """Get valid string from env"""
+
+    value = os.getenv(key, '').strip()
+    if not value:
+        raise EnvironmentError(f'{key} is not set in .env')
+    return value
+
+
 def get_env_int(key: str) -> int:
     """Get valid integer from env"""
 
