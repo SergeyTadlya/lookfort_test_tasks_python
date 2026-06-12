@@ -4,6 +4,7 @@ import os
 import xml.sax.saxutils as saxutils
 
 import requests
+from flask import request
 
 from helpers.bitrix import Bitrix24
 
@@ -20,7 +21,7 @@ class BitrixSheetImporter:
         rows = self._read_google_sheet(spreadsheet_id)
         data = self._save_crm_entity(rows)
         self._export_excel(data, output_file)
-        return f'{self.domain}/{output_file}'
+        return f'{request.host_url.rstrip("/")}/{output_file}'
 
     def _read_google_sheet(self, spreadsheet_id: str) -> list[list[str]]:
         """Download Google Sheet as CSV and return non-header rows with both columns filled."""
